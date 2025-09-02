@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>EduHub • Study. Share. Test.</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Space+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0f1724; --card:#0b1220; --muted:#9aa7bf; --accent:#6ee7b7; --accent-2:#60a5fa;
+    --glass: rgba(255,255,255,0.03);
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0; font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif;
+    background: linear-gradient(180deg,#071024 0%, #081226 50%, #0b1220 100%);
+    color:#e6eef8; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1100px;margin:28px auto;padding:20px}
+  header{display:flex;align-items:center;gap:18px}
+  .logo{
+    width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,var(--accent-2),var(--accent));
+    display:flex;align-items:center;justify-content:center;font-weight:800;color:#022;box-shadow:0 8px 30px rgba(2,6,23,0.6);
+    transform:rotate(-6deg);
+  }
+  .brand{line-height:1}
+  .brand h1{margin:0;font-family:"Space Grotesk",Inter,sans-serif;font-size:20px}
+  .brand p{margin:0;font-size:12px;color:var(--muted);letter-spacing:1px}
+  nav{margin-top:12px;background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:10px;border-radius:12px;display:flex;gap:8px;align-items:center;backdrop-filter:blur(6px)}
+  nav a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:600;transition:all .22s}
+  nav a.active, nav a:hover{background:linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));color:var(--accent-2);transform:translateY(-3px);box-shadow:0 6px 18px rgba(9,12,20,0.6)}
+  .grid{display:grid;grid-template-columns:1fr 360px;gap:18px;margin-top:18px}
+  .main{}
+  .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);box-shadow:0 8px 24px rgba(2,6,23,0.6)}
+  .small{font-size:13px;color:var(--muted)}
+
+  /* Dashboard */
+  .hero{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .hero .left{max-width:640px}
+  .hero h2{margin:0;font-size:22px}
+  .stats{display:flex;gap:12px;margin-top:12px}
+  .stat{background:var(--glass);padding:12px;border-radius:10px;min-width:120px;text-align:center;transition:transform .2s}
+  .stat:hover{transform:translateY(-6px)}
+  .stat h3{margin:0;font-size:18px;color:var(--accent-2)}
+  .stat p{margin:6px 0 0 0;color:var(--muted);font-size:13px}
+
+  /* Chatbot */
+  #chat{display:flex;flex-direction:column;height:360px}
+  #chatLog{flex:1;overflow:auto;padding:12px;border-radius:10px;background:linear-gradient(180deg, rgba(9,12,20,0.6), rgba(9,12,20,0.4));border:1px solid rgba(255,255,255,0.02)}
+  .bubble{display:inline-block;padding:10px 12px;border-radius:12px;margin:8px 0;max-width:80%}
+  .you{background:linear-gradient(90deg,#07203a,#0b2946);align-self:flex-end;color:#bfe3ff}
+  .bot{background:linear-gradient(90deg,#072a19,#0b3a2a);align-self:flex-start;color:#d7ffe7}
+  .chatInput{display:flex;gap:8px;margin-top:8px}
+  input[type=text]{flex:1;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit}
+
+  /* Right column */
+  .aside .card + .card{margin-top:14px}
+  .yt-thumb{width:100%;height:200px;border-radius:8px;overflow:hidden;border:1px solid rgba(255,255,255,0.03);background:#000}
+  .yt-thumb iframe{width:100%;height:100%}
+
+  /* games */
+  .games{display:flex;gap:12px;flex-wrap:wrap}
+  .game-tile{flex:1;min-width:160px;padding:12px;border-radius:8px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));cursor:pointer;transition:transform .18s}
+  .game-tile:hover{transform:translateY(-8px)}
+
+  /* Q&A */
+  .qa-list{max-height:220px;overflow:auto;padding:8px;border-radius:8px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005))}
+  .qa-item{padding:8px;border-radius:8px;margin-bottom:8px;border:1px solid rgba(255,255,255,0.02)}
+
+  /* footer */
+  footer{margin-top:18px;text-align:center;color:var(--muted);font-size:13px;padding:18px}
+
+  /* animations */
+  .fade-in{animation:fadeUp .6s ease both}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  /* responsive */
+  @media (max-width:980px){ .grid{grid-template-columns:1fr} .aside{order:2} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="fade-in">
+    <div style="display:flex;align-items:center;gap:14px">
+      <div class="logo">E</div>
+      <div class="brand">
+        <h1>EduHub <span style="font-weight:300;font-size:12px;color:var(--muted)">• Study. Share. Test.</span></h1>
+        <p class="small">All-in-one student hub • AI study aid • Live-style Q&A • Video summarizer • Games</p>
+      </div>
+    </div>
+    <nav style="margin-top:12px" id="nav">
+      <a href="#" class="active" data-target="dashboard">Home</a>
+      <a href="#" data-target="help">Help</a>
+      <a href="#" data-target="chat">AI Chat</a>
+      <a href="#" data-target="games">Games</a>
+      <a href="#" data-target="videos">Videos</a>
+      <a href="#" data-target="qa">Q&A</a>
+    </nav>
+  </header>
+
+  <div class="grid">
+    <main class="main">
+      <!-- Dashboard / Home -->
+      <section id="dashboard" class="card fade-in">
+        <div class="hero">
+          <div class="left">
+            <h2>Welcome to EduHub</h2>
+            <p class="small">A modern prototype combining an AI study assistant, assignment dashboard, interactive games, community Q&A, and a video/notes summarizer.</p>
+            <div class="stats" style="margin-top:14px">
+              <div class="stat">
+                <h3 id="assignCount">2</h3>
+                <p>Assignments</p>
+              </div>
+              <div class="stat">
+                <h3 id="nextClass">Math • 10:00 AM</h3>
+                <p>Upcoming class</p>
+              </div>
+              <div class="stat">
+                <h3 id="streak">3 🔥</h3>
+                <p>Study streak (days)</p>
+              </div>
+            </div>
+          </div>
+          <div class="right" style="min-width:300px">
+            <div class="card small" style="padding:12px;">
+              <strong>Quick Actions</strong>
+              <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+                <button onclick="openSection('chat')">Ask AI</button>
+                <button onclick="openSection('videos')">Watch Video</button>
+                <button onclick="openSection('qa')">Post Question</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Help -->
+      <section id="help" class="card" style="display:none">
+        <h3>User Interactive Help</h3>
+        <p class="small">Type your question and get an instant guided response (demo). For full features connect to backend / APIs in production.</p>
+        <textarea id="helpQ" rows="3" placeholder="Type your help question..."></textarea>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <button onclick="handleHelp()">Get Help</button>
+          <button onclick="clearHelp()">Clear</button>
+        </div>
+        <p id="helpA" style="margin-top:10px;color:var(--accent-2)"></p>
+      </section>
+
+      <!-- Chatbot -->
+      <section id="chat" class="card" style="display:none">
+        <h3>AI Chatbot (demo)</h3>
+        <div id="chat" style="display:flex;flex-direction:column">
+          <div id="chatLog"></div>
+          <div style="display:flex;gap:8px;margin-top:12px">
+            <input id="chatInput" type="text" placeholder="Ask your study question..." />
+            <button onclick="botSend()">Send</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Games -->
+      <section id="games" class="card" style="display:none">
+        <h3>Study + Mindfresh Games</h3>
+        <div class="games">
+          <div class="game-tile card" onclick="startQuiz()">
+            <strong>Quiz Battle</strong>
+            <p class="small">Fast multiple-choice quizzes to test recall.</p>
+          </div>
+          <div class="game-tile card" onclick="startMemory()">
+            <strong>Memory Match</strong>
+            <p class="small">Short memory card game — best for focus reset.</p>
+          </div>
+        </div>
+
+        <div id="quizArea" style="margin-top:12px;display:none">
+          <div class="card">
+            <div id="quizQText"></div>
+            <div id="quizOptions" style="margin-top:10px"></div>
+            <p id="quizMsg" class="small"></p>
+          </div>
+        </div>
+
+        <div id="memoryArea" style="margin-top:12px;display:none">
+          <div class="card small">
+            <div id="memoryBoard" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+            <p class="small" id="memoryMsg"></p>
+            <button onclick="resetMemory()">Reset Memory Game</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Videos & Summarizer -->
+      <section id="videos" class="card" style="display:none">
+        <h3>YouTube Learning & Notes Summarizer</h3>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <div style="flex:1;min-width:260px">
+            <input id="ytUrl" placeholder="Paste YouTube URL or video id" style="width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.02)"/>
+            <div style="margin-top:10px" class="yt-thumb" id="ytPlayer"></div>
+            <div style="margin-top:8px;" class="small">Tip: paste the video link then click <b>Load</b>.</div>
+            <div style="display:flex;gap:8px;margin-top:8px">
+              <button onclick="loadYT()">Load</button>
+              <button onclick="captureNotes()">Capture Time-Stamp Note</button>
+            </div>
+          </div>
+          <div style="width:360px">
+            <textarea id="notes" placeholder="Take notes or paste transcript..." rows="8" style="width:100%;border-radius:8px;padding:10px"></textarea>
+            <div style="display:flex;gap:8px;margin-top:8px">
+              <button onclick="summarizeNotes()">Summarize Notes</button>
+              <button onclick="clearNotes()">Clear</button>
+            </div>
+            <div style="margin-top:10px" id="summaryOutput" class="small"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Q&A -->
+      <section id="qa" class="card" style="display:none">
+        <h3>Community Q&A (real-time simulation)</h3>
+        <p class="small">Post a question — it will appear instantly for everyone using this browser (stored in localStorage).</p>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <input id="qaInput" placeholder="Type a question..." style="flex:1;padding:10px;border-radius:8px"/>
+          <button onclick="postQA()">Post</button>
+        </div>
+        <div style="margin-top:12px" class="qa-list" id="qaList"></div>
+        <div style="margin-top:10px" class="small">Local demo: Data persists on this browser only.</div>
+      </section>
+    </main>
+
+    <aside class="aside">
+      <div class="card fade-in small">
+        <strong>Profile</strong>
+        <p style="margin:6px 0">Student • B.Sc Physics</p>
+        <p class="small">Level: Intermediate • Points: <span id="points">120</span></p>
+      </div>
+
+      <div class="card fade-in small">
+        <strong>Today</strong>
+        <p style="margin:8px 0">Next: <b id='todoclass'>Chemistry • 3:00 PM</b></p>
+        <p class="small">Focus mode available • Try 25-minute timer for study sprints.</p>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <button onclick="openSection('games')">Play Quick</button>
+          <button onclick="openSection('chat')">Ask AI</button>
+        </div>
+      </div>
+
+      <div class="card fade-in small">
+        <strong>Leaderboard</strong>
+        <ol style="padding-left:18px;margin:8px 0 0 0">
+          <li>Aisha – 420</li>
+          <li>Raj – 384</li>
+          <li>You – <span id="youPoints">120</span></li>
+        </ol>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="fade-in small">EduHub prototype • Demo UI • Local features (no external APIs) • 2025</footer>
+</div>
+
+<script>
+// Navigation logic
+const links = document.querySelectorAll('nav a');
+links.forEach(l=> l.addEventListener('click', (e)=>{
+  e.preventDefault();
+  links.forEach(x=>x.classList.remove('active'));
+  l.classList.add('active');
+  const t = l.dataset.target;
+  openSection(t);
+}));
+function openSection(id){
+  document.querySelectorAll('main section').forEach(s=>s.style.display='none');
+  const el = document.getElementById(id);
+  if(el) el.style.display='block';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// Default show dashboard
+openSection('dashboard');
+
+// Help section (simple AI-guided responses)
+function handleHelp(){
+  const q = document.getElementById('helpQ').value.trim();
+  const out = document.getElementById('helpA');
+  if(!q){ out.innerText = 'Please type a question.'; return; }
+  // simple heuristics
+  let reply = 'Got it — here is a quick tip: break the problem into smaller parts, make a plan, practice with 3 examples.';
+  if(q.toLowerCase().includes('assignment')) reply = 'Assignment tip: start by reading requirements, create outline, allocate time across days.';
+  if(q.toLowerCase().includes('exam')||q.toLowerCase().includes('revision')) reply = 'Revision tip: spaced repetition + practice problems. Use 25-min sprints.';
+  out.innerText = reply + ' (demo)';
+}
+
+// Chatbot (simulated intelligent replies)
+const chatLog = document.getElementById('chatLog');
+function botSend(){
+  const input = document.getElementById('chatInput');
+  const text = input.value.trim();
+  if(!text) return;
+  pushChat('you', text);
+  input.value = '';
+  // simulate thinking
+  pushChat('bot','Typing...');
+  setTimeout(()=>{
+    chatLog.querySelectorAll('.bot').forEach(n=>{ if(n.textContent==='Typing...') n.textContent = generateBotReply(text); });
+    chatLog.scrollTop = chatLog.scrollHeight;
+  },700 + Math.random()*700);
+}
+function pushChat(who, text){
+  const div = document.createElement('div');
+  div.className = 'bubble ' + (who==='you'?'you':'bot');
+  div.textContent = text;
+  chatLog.appendChild(div);
+  chatLog.scrollTop = chatLog.scrollHeight;
+}
+function generateBotReply(text){
+  const t = text.toLowerCase();
+  if(t.includes('hello')||t.includes('hi')) return 'Hello! I can help with summaries, formulas, and quick quizzes. Try: "summarize [topic]"';
+  if(t.includes('summarize')) return 'Paste your notes in the Video tab and click Summarize to get key points.';
+  if(t.includes('formula')) return 'Formula tip: write knowns, identify equations, substitute carefully — show steps.';
+  // fallback creative reply
+  const replies = [
+    "Good question! Try breaking it down and solving a related example.",
+    "Here's a suggestion: outline 3 core points, then expand each with an example.",
+    "Try converting words to equations step-by-step, then solve."
+  ];
+  return replies[Math.floor(Math.random()*replies.length)];
+}
+
+// Games: Quiz + Memory
+const sampleQuiz = [
+  {q:'Speed = Distance / ?', options:['Time','Mass','Force','Density'], a:'Time'},
+  {q:'Photosynthesis occurs in which organelle?', options:['Nucleus','Mitochondria','Chloroplast','Ribosome'], a:'Chloroplast'},
+];
+let quizIdx=0;
+function startQuiz(){
+  document.getElementById('quizArea').style.display='block';
+  document.getElementById('memoryArea').style.display='none';
+  quizIdx = 0;
+  renderQuiz();
+}
+function renderQuiz(){
+  const cur = sampleQuiz[quizIdx % sampleQuiz.length];
+  document.getElementById('quizQText').innerHTML = '<strong>'+cur.q+'</strong>';
+  const opts = document.getElementById('quizOptions'); opts.innerHTML='';
+  cur.options.forEach(o=>{
+    const b = document.createElement('button');
+    b.textContent = o; b.style.marginRight='8px'; b.onclick = ()=>{
+      document.getElementById('quizMsg').textContent = (o===cur.a ? '✅ Correct!' : '❌ Try again!');
+      if(o===cur.a){ quizIdx++; setTimeout(renderQuiz,600); }
+    };
+    opts.appendChild(b);
+  });
+}
+
+// Memory Game
+let memCards = [];
+let flipped = [];
+let matches = 0;
+function startMemory(){
+  document.getElementById('memoryArea').style.display='block';
+  document.getElementById('quizArea').style.display='none';
+  initMemory();
+}
+function initMemory(){
+  const symbols = ['π','λ','σ','Δ','Ω','α'];
+  const arr = symbols.concat(symbols).slice(0,8); // 8 pairs
+  arr.sort(()=>Math.random()-0.5);
+  memCards = arr.map((s,i)=>({id:i,s,flipped:false,matched:false}));
+  matches=0; flipped=[];
+  renderMemory();
+}
+function renderMemory(){
+  const board = document.getElementById('memoryBoard'); board.innerHTML='';
+  memCards.forEach(card=>{
+    const el = document.createElement('div');
+    el.style.width='70px'; el.style.height='70px'; el.style.display='flex'; el.style.alignItems='center'; el.style.justifyContent='center';
+    el.style.borderRadius='8px'; el.style.background= card.matched ? 'linear-gradient(90deg,#123,#235)' : '#071A2B';
+    el.style.color='#fff'; el.style.fontSize='22px'; el.style.cursor='pointer'; el.style.boxShadow='0 6px 18px rgba(0,0,0,0.5)';
+    el.textContent = (card.flipped||card.matched) ? card.s : '●';
+    el.onclick = ()=> flipCard(card.id);
+    board.appendChild(el);
+  });
+  document.getElementById('memoryMsg').textContent = 'Matches: '+matches+'/'+(memCards.length/2);
+}
+function flipCard(id){
+  const card = memCards.find(c=>c.id===id);
+  if(card.flipped || card.matched) return;
+  card.flipped = true; flipped.push(card);
+  renderMemory();
+  if(flipped.length===2){
+    if(flipped[0].s === flipped[1].s){
+      flipped[0].matched = flipped[1].matched = true; matches++;
+      flipped = [];
+      if(matches === memCards.length/2){ document.getElementById('memoryMsg').textContent = '🎉 You matched all!'; }
+    } else {
+      setTimeout(()=>{ flipped.forEach(c=> c.flipped=false); flipped=[]; renderMemory(); },900);
+    }
+  }
+}
+function resetMemory(){ initMemory(); }
+
+// Video: load youtube and capture timestamps + summarizer
+function loadYT(){
+  const url = document.getElementById('ytUrl').value.trim();
+  if(!url){ alert('Paste a YouTube URL or ID.'); return; }
+  let id='';
+  if(url.includes('youtu.be/')) id = url.split('youtu.be/')[1].split('?')[0];
+  else if(url.includes('v=')) id = url.split('v=')[1].split('&')[0];
+  else id = url;
+  document.getElementById('ytPlayer').innerHTML = '<iframe src="https://www.youtube.com/embed/'+id+'?rel=0" allowfullscreen></iframe>';
+}
+function captureNotes(){
+  const notes = document.getElementById('notes');
+  const t = new Date().toLocaleTimeString();
+  notes.value += '\\n['+t+'] Add note...';
+}
+// simple frequency-based summarizer
+function summarizeNotes(){
+  const txt = document.getElementById('notes').value.trim();
+  const out = document.getElementById('summaryOutput');
+  if(!txt){ out.innerText = 'Add notes first.'; return; }
+  const sents = txt.match(/[^.!?]+[.!?]?/g) || [txt];
+  const words = txt.toLowerCase().match(/[a-zA-Z]+/g) || [];
+  const stop = new Set(['the','and','for','that','with','this','from','which','have','are','was','were','will','can','but','not','you','your','they','their','there','what','when','where']);
+  const freq = {};
+  words.forEach(w=>{ if(!stop.has(w) && w.length>2) freq[w]=(freq[w]||0)+1; });
+  const scored = sents.map(s=>{ const ws = s.toLowerCase().match(/[a-zA-Z]+/g)||[]; let sc=0; ws.forEach(w=>{ if(freq[w]) sc+=freq[w];}); return {s,sc}; });
+  scored.sort((a,b)=>b.sc-a.sc);
+  const summary = scored.slice(0, Math.min(3, scored.length)).map(x=>x.s.trim()).join(' ');
+  out.innerText = summary || sents.slice(0,2).join(' ');
+}
+
+// Q&A using localStorage
+function loadQA(){
+  const store = JSON.parse(localStorage.getItem('eduhub_qa')||'[]');
+  const el = document.getElementById('qaList'); el.innerHTML='';
+  store.reverse().forEach(item=>{
+    const d = document.createElement('div'); d.className='qa-item';
+    d.innerHTML = '<strong>Q:</strong> '+item.q+'<br><small class="small">Posted: '+item.t+'</small>';
+    el.appendChild(d);
+  });
+}
+function postQA(){
+  const q = document.getElementById('qaInput').value.trim();
+  if(!q){ alert('Type a question'); return; }
+  const store = JSON.parse(localStorage.getItem('eduhub_qa')||'[]');
+  store.push({q:q,t:new Date().toLocaleString()});
+  localStorage.setItem('eduhub_qa', JSON.stringify(store));
+  document.getElementById('qaInput').value=''; loadQA();
+  // small notify
+  document.querySelector('.small').innerText = 'Local demo: Data saved in browser.';
+}
+
+// init
+loadQA();
+initMemory();
+</script>
+</body>
+</html>
